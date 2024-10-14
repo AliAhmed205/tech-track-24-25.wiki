@@ -1,5 +1,5 @@
 ## Week 1 - Introductie
-* [Day 1]()
+* [Les 1]()
 
 
 ## Week 2 - Architectuur
