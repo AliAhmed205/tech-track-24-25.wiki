@@ -1,4 +1,4 @@
-## Hi there! 
+### Hi there! 
 Welcome to my wiki, a dedicated space for documenting my journey through the final assignment of the Tech Track in Information Design. Here, you’ll find insights into my progress, challenges, and accomplishments as I develop a dynamic website using SvelteKit and visualize data with D3.js.
 
 ### What to Expect
