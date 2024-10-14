@@ -137,3 +137,5 @@ SVGs provide SEO benefits since their text content can be indexed by search engi
 
 ### Troubleshooting Common SVG Issues
 SVGs come with challenges, such as compatibility issues, which can affect how they display based on the software used. Font inconsistencies can occur but can be resolved by matching font names in CSS and embedding fonts within the SVG. Properly declaring namespaces and optimizing file precision can also address display issues.
+
+##### [Source: Siteground](https://www.siteground.com/kb/what-is-an-svg-file/#:~:text=To%20put%20it%20simply%2C%20SVG,perfect%2C%20scalable%20graphics%20every%20time.)
