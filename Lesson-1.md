@@ -36,9 +36,6 @@ I found this assignment more challenging. It involved two JavaScript files, coun
 * The population attribute should be formatted as an integer.
 * The income attribute should be renamed to avgIncome and its value should be formatted to two decimal places.
 * The lifeExpectancy attribute's value should also be formatted to two decimal places.
-
-
-### My code: 
 ```JS
 function normalizeCountry(myCountry) {
   // here your code
@@ -65,5 +62,40 @@ function southAsianCountriesFunction(myCountry) {
 southAsianCountries = southAsianCountriesFunction(countries);
 
 console.log(southAsianCountries)
+```
+
+### calculate the total population of South Asia
+```JS
+
+let southAsianPopulation
+
+function calculateSouthAsianPopulation(myCountries) {
+  return myCountries.reduce((total, country) => {
+      return total + Math.round(country.population)
+  }, 0)
+}
+
+southAsianPopulation = calculateSouthAsianPopulation(southAsianCountries);
+// Source for reduce(): https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce
+
+console.log(southAsianPopulation)
+```
+
+### calculate the maximum life expectancy of a country in South Asia
+```JS
+
+let southAsianMaxLifeExpectancy
+
+function southAsianMaxLifeExpectancyFunction(myCountries){
+  return myCountries.reduce((max, country) => {
+    return Math.max(max, Math.round(country.lifeExpectancy))
+  }, 0)
+}
+
+
+southAsianMaxLifeExpectancy = southAsianMaxLifeExpectancyFunction(southAsianCountries)
+// Source for Math.max: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/max
+
+console.log(southAsianMaxLifeExpectancy)
 ```
 
