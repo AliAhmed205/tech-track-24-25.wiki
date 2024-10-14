@@ -1,5 +1,5 @@
 ## Week 1 - Introductie
-* [Les 1](https://github.com/AliAhmed205/tech-track-24-25/wiki/Week-1-%E2%80%90--class-1)
+* [Lesson 1](https://github.com/AliAhmed205/tech-track-24-25/wiki/Week-1-%E2%80%90--class-1)
 
 
 ## Week 2 - Architectuur
