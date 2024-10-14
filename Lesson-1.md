@@ -26,7 +26,44 @@ console.log(transformArrOfObj(data))
 ```
 
 
+### Countries
+I found this assignment more challenging. It involved two JavaScript files, countries.js and script.js. The script.js file contained the tasks. These were the tasks:
+
+### Write a function normalizeCountry() that addresses formatting issues in the objects within the countries array.
+#### Requirements:
+* The function should accept one parameter myCountry, which is an object with the same structure as the objects in the countries array.
+* The function must return an object with the same structure as the objects in the countries array, but with the following adjustments:
+* The population attribute should be formatted as an integer.
+* The income attribute should be renamed to avgIncome and its value should be formatted to two decimal places.
+* The lifeExpectancy attribute's value should also be formatted to two decimal places.
 
 
+### My code: 
+```JS
+function normalizeCountry(myCountry) {
+  // here your code
 
+    const avgIncome = Math.round(myCountry.income * 100) / 100
+    
+    // I chose to round the age expectancy since that made more sense. 
+    const lifeExp = Math.round(myCountry.lifeExpectancy)
+
+  return { "avgIncome": avgIncome, "lifeExp": lifeExp}
+}
+```
+
+### Fill array southAsianCountries with  the objects of array countries representing countries in South Asia
+
+```JS
+let southAsianCountries = []; 
+
+function southAsianCountriesFunction(myCountry) {
+  return myCountry.filter(southAsian => 
+    southAsian.region === "South Asia");
+}
+
+southAsianCountries = southAsianCountriesFunction(countries);
+
+console.log(southAsianCountries)
+```
 
