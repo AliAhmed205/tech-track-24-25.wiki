@@ -1,4 +1,3 @@
-# Lesson 1
 #### 14/10/2024
 ### Welcome to the Tech-track 
 
