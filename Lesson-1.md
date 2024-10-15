@@ -52,3 +52,22 @@ The assignments for week 1 were ready in the tech track repository: the ComplexO
   console.log(transformArrOfObj(data))
 ```
 
+### Which problem was solved by designing SVG?
+
+### SVG Files vs. Other Raster Graphics Formats
+SVG images have several advantages over common raster formats like JPEG, PNG, and GIF, primarily due to their vector-based nature, which allows for efficient rendering in web browsers. SVG files integrate well with web technologies like CSS, HTML, and JavaScript, offering greater customization compared to other formats. While PNGs are better for complex images and support transparency, they lack the manipulation capabilities of SVGs. SVGs are not ideal for high-quality photos since they do not contain pixel data. However, they are more flexible and efficient for most web design purposes.
+
+### Uses of SVG Images
+SVG images are commonly used in responsive web design because they maintain sharpness across different device sizes. They are also suitable for icons, logos, and data visualizations, as their scalability ensures a professional appearance. SVGs allow for interactivity and are fully searchable, enhancing their versatility.For detailed illustrations, SVGs provide high-quality visuals with advanced features like gradients and patterns, making them suitable for a range of design needs.
+
+### Are SVG Files Good for Website Speed?
+SVG files improve website performance by typically having smaller file sizes than PNGs for simple graphics. Embedding SVGs directly in HTML reduces server requests, speeding up loading times. To enhance SVG performance, strategies include simplifying structures, using compression tools, and enabling GZIP compression. Modern browser support for SVGs contributes to their effectiveness in improving web performance.
+
+### SEO and Accessibility Benefits of SVGs
+SVGs provide SEO benefits since their text content can be indexed by search engines, which may help boost search rankings, though they don't follow links or interpret document structure. SVGs are more accessible than other formats, as screen readers can interpret them, and "title" elements can be used to offer text alternatives. However, inline SVGs are not indexed in Google Image Search and need to be linked externally. Including metadata and titles can further enhance their SEO potential.
+
+### Troubleshooting Common SVG Issues
+SVGs come with challenges, such as compatibility issues, which can affect how they display based on the software used.Font inconsistencies can occur but can be resolved by matching font names in CSS and embedding fonts within the SVG. Properly declaring namespaces and optimizing file precision can also address display issues.
+
+
+
