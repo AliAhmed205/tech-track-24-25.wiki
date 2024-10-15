@@ -105,7 +105,6 @@ console.log(southAsianMaxLifeExpectancy)
 Scalable Vector Graphics (SVG) is a vector image format based on XML that defines two-dimensional graphics, allowing for interactivity and animation. Since 1999, the SVG specification has been an open standard established by the World Wide Web Consortium.
 
 SVG images are created using vector graphics and stored as XML text files. This format enables images to be resized without any loss of quality, and SVG files can be searched, indexed, scripted, and compressed. These XML files can be created and edited using text or vector graphics editors, and they are compatible with most web browsers. While SVG is useful for images, it can also include scripts or CSS, which may introduce security risks like cross-site scripting attacks.
-##### [Source: Wikipedia](https://en.wikipedia.org/wiki/SVG)
 
 ### What makes them unique? 
 Delving deeper, the distinctiveness of SVG files lies in their use of mathematical equations. Each component of an SVG image—ranging from lines and curves to shapes—is represented by a mathematical formula, which allows for flawless scaling no matter the zoom level.
