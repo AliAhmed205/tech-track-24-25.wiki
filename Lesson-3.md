@@ -67,7 +67,11 @@ After completing both the [namedExport](https://github.com/cmda-tt/course-24-25/
 
 
 
-
+* The dataset is somewhat dynamic
+* The dataset supports query parameters and filtering options
+* The dataset contains a reasonably large amount of data 
+* The dataset is in a common format (e.g., .json)
+* The dataset will remain accessible for the duration of the project
 
 
 
