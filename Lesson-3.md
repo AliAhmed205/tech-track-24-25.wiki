@@ -1,4 +1,4 @@
-18/10/2024
+### 18/10/2024
 
 We started the lesson by reviewing Tuesday. Danny briefly explained the difference between impure and pure functions. In JavaScript, functions can be divided into pure and impure functions based on how they interact with their input and environment.
 
