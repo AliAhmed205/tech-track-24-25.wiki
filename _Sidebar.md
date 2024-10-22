@@ -5,7 +5,7 @@
 
 
 ## Week 2 - Architectuur
-* [Lesson 4](https://github.com/AliAhmed205/tech-track-24-25/wiki/Lesson-1--%E2%80%90-Week-2)
+* [Lesson 4](https://github.com/AliAhmed205/tech-track-24-25/wiki/Lesson-4)
 
 ## Week 3 - Visualisaties
 * [Day 1]()
