@@ -8,8 +8,8 @@ The goal of this lesson was to choose a dataset. As discussed in the previous le
 
 The free SunriseSunset.io API is perfect for displaying sunset and sunrise times in your applications or websites using JSON. Currently we serve millions of requests a month to developers and their apps.
 
-Requests are sent using GET parameters and returned data is in JSON format. Returned information from our database includes sunrise, sunset, first light, last light, dawn, dusk, solar noon, golden hour, day length, UTC offset, and timezone displayed. No login or authentication is required to use our free API.
+Requests are sent using GET parameters and returned data is in JSON format. Returned information from our database includes `sunrise, sunset, first light, last light, dawn, dusk, solar noon, golden hour, day length, UTC offset`, and `timezone` displayed. No login or authentication is required to use our free API.
 
-You can also query up to 365 days of sunrise and sunset times with one request using the date_start and date_end parameters.
+You can also query up to 365 days of sunrise and sunset times with one request using the `date_start` and `date_end` parameters.
 
 
