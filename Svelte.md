@@ -1,7 +1,9 @@
-# Svelte
+# <img width="30" src="https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/svelte-icon.png" alt="Svelte icon"/> Svelte
 Today, Danny told us about Svelte. He explained what it is, how it works, and how to install it. Here's a summary of what we learned:
 
+
 ### What is Svelte?
+
 Svelte is a modern JavaScript framework for building user interfaces. Unlike traditional frameworks like React or Vue, Svelte shifts much of the work to the build step, meaning it generates highly optimized vanilla JavaScript during the compilation process. This makes Svelte apps fast and lightweight.
 
 ### How does Svelte work?
@@ -40,3 +42,5 @@ npm run dev
 ```
 
 You can then open your browser and navigate to http://localhost:5173 (or the port shown) to see your Svelte app in action.
+
+# D3
