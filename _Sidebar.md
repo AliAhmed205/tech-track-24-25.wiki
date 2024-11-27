@@ -1,14 +1,14 @@
-## Week 1 - Introductie
+## Week 1 - Introduction
 * [Lesson 1](https://github.com/AliAhmed205/tech-track-24-25/wiki/Lesson-1)
 * [Lesson 2](https://github.com/AliAhmed205/tech-track-24-25/wiki/Lesson-2)
 * [Lesson 3](https://github.com/AliAhmed205/tech-track-24-25/wiki/Lesson-3)
 
 
-## Week 2 - Architectuur
+## Week 2 - Architecture
 * [Lesson 4](https://github.com/AliAhmed205/tech-track-24-25/wiki/Lesson-4)
 * [Lesson 5](https://github.com/AliAhmed205/tech-track-24-25/wiki/Lesson-5)
 
-## Week 3 - Visualisaties
+## Week 3 - Visualisations
 * [D3 and Svelte](https://github.com/AliAhmed205/tech-track-24-25/wiki/Svelte-and-D3)
 * [Boilerplate](https://github.com/AliAhmed205/tech-track-24-25/wiki/Boilerplate)
 
@@ -18,6 +18,6 @@
 ## Week 5 - Deployment
 * [Day 1]()
 
-## Week 6 - Beoordeling 
+## Week 6 - Evaluation 
 * [Day 1]()
 
