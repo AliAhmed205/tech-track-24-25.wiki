@@ -11,6 +11,14 @@ console.log(today.toString());  // Outputs something readable like: Thu Nov 27 2
 I plan to use new Date to split the information into time and date, allowing users to manipulate it. By adjusting the time, the projection of the sun (or the rhythm of its movement) will change dynamically. This gives users control to visualize how the sun moves over the course of 24 hours, providing an interactive way to observe its behavior throughout the day.
 
 
+```bash
+function resetToCurrentTime() {
+    const now = new Date();
+    selectedDate = now.toISOString().slice(0, 10);
+    selectedTime = now.toTimeString().slice(0, 5);
+}
+
+```
 
 
 
