@@ -10,6 +10,7 @@
 
 ## Week 3 - Visualisaties
 * [D3 and Svelte](https://github.com/AliAhmed205/tech-track-24-25/wiki/Svelte-and-D3)
+* [Boilerplate](https://github.com/AliAhmed205/tech-track-24-25/wiki/Boilerplate)
 
 ## Week 4 - Storytelling
 * [Day 1]()
