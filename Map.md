@@ -40,8 +40,30 @@ I'll be using this projection:
           .append("path")
           .datum({ type: "Sphere" })
           .attr("d", cardPathGenerator)
+
+        svgElement
+          .selectAll("path.country")
+          .data(countries)
+          .join("path")
+      })
+      .catch((fout) => {
+        console.error("Fout bij het laden of verwerken van data:", fout);
+      });
+});
+
+```
+
+## Graticule-lines 
+
+My map won’t have the graticule lines that come with geoNaturalEarth1. Since I want to match Earth’s colors, I looked into how to color the SVG.
+
+```js 
+        svgElement
+          .append("path")
+          .datum({ type: "Sphere" })
+          .attr("d", cardPathGenerator)
           .attr("class", "Sphere")
-          .style("fill", "url(#sphere-gradient)");
+          .style("fill", "url(#sphere-gradient)");  // A blue-ish gradient to replicate the ocean and its depths. 
 
         svgElement
           .selectAll("path.country")
@@ -51,13 +73,12 @@ I'll be using this projection:
           .attr("d", cardPathGenerator)
           .attr("fill", "lightgreen")
           .attr("stroke", "black");
-      })
-      .catch((fout) => {
-        console.error("Fout bij het laden of verwerken van data:", fout);
-      });
-});
-
 ```
+
+ 
+<img width="70%" src="https://github.com/user-attachments/assets/15d8d476-5966-4a5b-a399-2327de1f8ed7" alt="colored-world"/>
+
+
 
 
 
