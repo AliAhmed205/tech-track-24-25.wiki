@@ -3,6 +3,13 @@
 
 This will be the component where I’ll use an SVG to draw the Earth, combining GeoJSON data for the map and TSV country codes for additional details. I also plan to incorporate the Mercator projection to render the map, as it’s a widely used projection suitable for this type of visualization. This setup will allow me to create an interactive, data-driven representation of the Earth, ready to be enhanced with additional features like zooming or highlighting regions.
 
+I'll be using this projection:
+
+### `projection = d3.geoNaturalEarth1().rotate(rotate)`
+
+<img width="70%" src="https://github.com/user-attachments/assets/9b0d5ab0-6d12-47bb-a214-34b6da3e99e9" alt="Mercator-World-Map-projection"/>
+
+
 ```svelte
    onMount(() => {
 
@@ -50,10 +57,6 @@ This will be the component where I’ll use an SVG to draw the Earth, combining 
 
 ```
 
-I'll be using this projection:
 
-### `projection = d3.geoNaturalEarth1().rotate(rotate)`
-
-<img width="70%" src="https://github.com/user-attachments/assets/9b0d5ab0-6d12-47bb-a214-34b6da3e99e9" alt="Mercator-World-Map-projection"/>
 
 
