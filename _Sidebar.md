@@ -14,7 +14,8 @@
 * [D3](https://github.com/AliAhmed205/tech-track-24-25/wiki/D3)
 
 ## Week 4 - Storytelling
-* [Day 1]()
+* [Date & Time]()
+* [Spatial data]()
 
 ## Week 5 - Deployment
 * [Day 1]()
