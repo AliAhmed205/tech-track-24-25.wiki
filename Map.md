@@ -79,6 +79,31 @@ My map won’t have the graticule lines that come with geoNaturalEarth1. Since I
 <img width="70%" src="https://github.com/user-attachments/assets/15d8d476-5966-4a5b-a399-2327de1f8ed7" alt="colored-world"/>
 <br>
 
+## function fetchTimezone
+
+Using the Geonames API, I was able to get both the local time and the timezone for each country. I’m planning to link this to the ISO code by setting up a few conditions.
+
+
+```js
+async function fetchTimeZone(latitude, longitude) {
+      const response = await fetch(`http://api.geonames.org/timezoneJSON?lat=${latitude}&lng=${longitude}&username=${GEO_NAMES_USERNAME}`);
+      const data = await response.json();
+      console.log("GeoNames Timezone Data:", data);  // Voeg deze regel toe voor debugging
+      if (data && data.timezoneId) {
+          timezone = data.timezoneId;  // Haal de tijdzone op (bijv. Europe/Amsterdam)
+          console.log("Tijdzone:", timezone);  // Voeg deze regel toe voor debugging
+          return timezone;
+      } else {
+          console.error("Kon de tijdzone niet ophalen.");
+      }
+  }
+```
+
+### About Geonames
+
+The GeoNames geographical database is available for download free of charge under a creative commons attribution license. It contains over 25 million geographical names and consists of over 12 million unique features whereof 4.8 million populated places and 16 million alternate names. All features are categorized into one out of nine feature classes and further subcategorized into one out of 645 [feature codes](https://www.geonames.org/export/codes.html). ([more statistics ...](https://www.geonames.org/statistics/)).
+The data is accessible free of charge through a number of [webservices](https://www.geonames.org/export/#ws) and a daily [database export](https://www.geonames.org/export/#dump).
+
 I added a tooltip to show which country the user is hovering over. I’m planning to link the local time of that country to it.
 
 ```js
