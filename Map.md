@@ -10,6 +10,8 @@ I'll be using this projection:
 <img width="70%" src="https://github.com/user-attachments/assets/9b0d5ab0-6d12-47bb-a214-34b6da3e99e9" alt="Mercator-World-Map-projection"/>
 
 
+## Drawing the map with D3
+
 ```svelte
    onMount(() => {
 
