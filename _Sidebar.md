@@ -12,6 +12,7 @@
 * [Svelte](https://github.com/AliAhmed205/tech-track-24-25/wiki/Svelte)
 * [Boilerplate](https://github.com/AliAhmed205/tech-track-24-25/wiki/Boilerplate)
 * [D3](https://github.com/AliAhmed205/tech-track-24-25/wiki/D3)
+* [Map Component](https://github.com/AliAhmed205/tech-track-24-25/wiki/Map)
 
 ## Week 4 - Storytelling
 * [Date & Time]()
