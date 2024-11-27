@@ -9,7 +9,7 @@
 * [Lesson 5](https://github.com/AliAhmed205/tech-track-24-25/wiki/Lesson-5)
 
 ## Week 3 - Visualisaties
-* [Day 1]()
+* [D3 and Svelte](https://github.com/AliAhmed205/tech-track-24-25/wiki/Svelte-and-D3)
 
 ## Week 4 - Storytelling
 * [Day 1]()
