@@ -2,7 +2,11 @@
 
 ## 📍 Adding the capital
 
-It was time for another new function. Since fetching the countries and their respective timezones was success, I wanted to add the capital of each possible country. It would also make sense to add the local time of that specific capital to narrow down the timezone difference in some larger countries. So for the ``United States``, it would simply be ``Washington D.C.``. 
+It was time to add another new feature. Since I successfully fetched the countries and their respective time zones, I decided to include the capital city of each country. This would also allow me to show the local time for the capital, making it easier to pinpoint the time zone difference in larger countries. For example, the capital of the United States would simply be "Washington D.C."
+
+However, this turned out to be easier said than done. The GeoJSON file did not include the capitals. Laura and I searched through the .json file and concluded that we’d need to integrate another API—one that provides both the latitude and longitude coordinates of a country as well as its capital city. 
+
+Thanks to **Samayo** on GitHub, I was more than able to find the solution. However, no all countries were included, so I had to return an else-statement if a certain country wasn't included in the capital-city json.
 
 ```JS
   function fetchCountryCapital(countryId) {
