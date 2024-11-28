@@ -33,6 +33,52 @@ Thanks to **Samayo** on GitHub, I was more than able to find the solution. Howev
   }
 ```
 
+## 📍 Fetching the capital coordinates
+
+`fetchCoordinates()` retrieves the geographical coordinates of a specified city using the OpenStreetMap Nominatim API. It makes an asynchronous HTTP GET request to the API, passing the city name as a query parameter and requesting the response in JSON format with detailed address information. Once the response is received and converted to JSON, the function checks if the data is valid and contains results. If so, it extracts the latitude (lat) and longitude (lon) from the first result and calls another function, fetchSunriseSunset, with these coordinates to get sunrise and sunset times
+
+```JS
+  async function fetchCoordinates(city) {
+    const response = await fetch(
+      `https://nominatim.openstreetmap.org/search?q=${city}&format=json&addressdetails=1`
+    );
+    const data = await response.json();
+    if (data && data.length > 0) {
+      const { lat, lon } = data[0];
+      fetchSunriseSunset(lat, lon);
+    } else {
+      console.error("Kon geen locatie vinden voor de ingevoerde stad.");
+    }
+  }
+```
+
+Thanks to **Samayo** on GitHub, I was more than able to find the solution. However, no all countries were included, so I had to return an else-statement if a certain country wasn't included in the capital-city json.
+
+```JS
+  function fetchCountryCapital(countryId) {
+    fetch(
+      "https://raw.githubusercontent.com/samayo/country-json/refs/heads/master/src/country-by-capital-city.json"
+    )
+      .then((response) => response.json())
+      .then((data) => {
+        const country = data.find((item) => item.country === countryId);
+        if (country) {
+          selectedCity = country.city;
+          fetchCoordinates(country.city);
+        } else {
+          selectedCity = `No capital found for ${countryId}`;
+        }
+      })
+      .catch((error) => {
+        console.error(
+          "Er is een fout opgetreden bij het ophalen van de hoofdsteden:",
+          error
+        );
+        selectedCity = "Error fetching capital city."; //
+      });
+  }
+```
+
 ## ☀️ Sunset API
 
 With all the country data in place, it was time to integrate the sunset API. This needed to work alongside the capital API, as the Sunset API relied on the same values for the capital's name.
