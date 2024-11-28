@@ -83,4 +83,5 @@ With all the country data in place, it was time to integrate the sunset API. Thi
     }
   }
 ```
+<img width="40%" alt="Scherm­afbeelding 2024-11-28 om 04 35 27" src="https://github.com/user-attachments/assets/f436f413-b84f-4966-8b81-3eea4a2879dc">
 
