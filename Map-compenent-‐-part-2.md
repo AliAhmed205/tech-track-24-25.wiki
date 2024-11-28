@@ -85,12 +85,85 @@ With all the country data in place, it was time to integrate the sunset API. Thi
 ```
 <img width="40%" alt="Scherm­afbeelding 2024-11-28 om 04 35 27" src="https://github.com/user-attachments/assets/f436f413-b84f-4966-8b81-3eea4a2879dc">
 
-## <img width="2%" src="https://github.com/user-attachments/assets/2f69bc35-43df-466c-89cd-6300783e9b10" alt="Cursor"/> showSelectedCountry() 
+## <img width="3%" src="https://github.com/user-attachments/assets/2f69bc35-43df-466c-89cd-6300783e9b10" alt="Cursor"/> showSelectedCountry() 
 
 
 This function enables interactive selection and visualization of countries on an SVG map. The initMap function initializes the map with an SVG element and a path generator for calculating country boundaries. The showSelectedCountry function handles country selection: if the currently selected country is clicked again, it resets the map's view and restores all countries' opacity. If a new country is clicked, it highlights the selected country, dims others, and zooms into its boundaries by adjusting the SVG viewBox with a smooth transition. This allows for dynamic highlighting and zooming on the map.
 
 <img width="50%" alt="Scherm­afbeelding 2024-11-28 om 04 42 48" src="https://github.com/user-attachments/assets/8a5f4089-681f-483f-b0d6-bb5244c6f0cb">
+
+```JS
+import { select } from "d3";
+
+let selectedCountry = null;
+let svgElement, cardPathGenerator;
+
+
+export function initMap(svg, pathGenerator) {
+  svgElement = svg;
+  cardPathGenerator = pathGenerator;
+}
+
+export function showSelectedCountry(d) {
+  if (selectedCountry === d) {
+
+    svgElement.selectAll("path.country")
+              .style("opacity", 1);
+
+    svgElement.transition().duration(500).attr("viewBox", `${0} ${0} ${svgElement.attr("width")} ${svgElement.attr("height")}`);
+    selectedCountry = null;
+    console.log(d.properties);
+    console.log(sunset)
+    
+  } else {
+    svgElement.selectAll("path.country").style("opacity", (country) => (country === d ? 1 : 0)).style("display", (country) => d ? "block" : 'none');
+
+    const [[x0, y0], [x1, y1]] = cardPathGenerator.bounds(d);
+    const countryBreedte = x1 - x0;
+    const countryHoogte = y1 - y0;
+
+    const scaleFactor = 1.5; 
+    const viewBoxX = x0 - (countryBreedte * (scaleFactor - 1)) / 2;
+    const viewBoxY = y0 - (countryHoogte * (scaleFactor - 1)) / 2;
+
+    svgElement
+      .transition()
+      .duration(500)
+      .attr("viewBox", `${viewBoxX} ${viewBoxY} ${countryBreedte * scaleFactor} ${countryHoogte * scaleFactor}`);
+    
+    selectedCountry = d;
+  }
+}
+```
+
+
+## 🪳 Selecting a country bug
+
+Another bug showed up with the container displaying the time. Since D3 doesn’t have a built-in toggle click (unlike a class toggle), a second click on a country (to zoom out) didn’t reset the container showing the sunrise and sunset times to its original state. Laura and I worked through the issue step by step to identify the cause of the bug.
+
+
+```svelte
+<div class="sun-info">
+  {#if sunrise && sunset}
+  <h2><strong></strong>  📍 {selectedCountry}</h2>
+  <h3><strong></strong> {selectedCity}</h3>
+  <h4>Local Time: {localTime}</h4>
+    <p><img src="/images/sunrise.svg" alt="Sunrise" /> <strong>Sunrise</strong>  {sunrise}</p>
+    <p><img src="/images/sunset.svg" alt="Sunset" /> <strong>Sunset</strong>  {sunset}</p>
+  {:else}
+    <p>
+      Click on a country to see its sunrise, sunset, capital and local time.
+    </p>
+  {/if}
+</div>
+```
+
+The if-condition checks whether both sunrise and sunset are truthy values. If they are, the block displaying the selected country's details (such as the name, city, local time, sunrise, and sunset) is shown. Once these values are set (e.g., after clicking on a country), the condition remains true, and the content reflecting the selected country's information persists.
+
+When zooming out or deselecting the country, the else block (with the default message "Click on a country to see its sunrise, sunset, capital, and local time.") is not triggered because the sunrise and sunset variables are not reset to a falsy state. This explains why the message doesn't revert back. 
+
+
+To fix this, we had to look at the D3 code where the function is called. I had to explicitly reset sunrise and sunset to a falsy values like `null` when "deselecting" a country.
 
 
 
