@@ -26,6 +26,7 @@ The GeoNames API request failed because the browser rejected the insecure HTTP r
 The error occurs because the GeoNames API request was made over an insecure HTTP connection while the page itself was loaded over HTTPS.
 Modern browsers enforce strict security protocols to prevent Mixed Content, where a secure HTTPS page tries to fetch resources over an insecure HTTP connection. 
 This is blocked to protect users from potential security threats, such as data interception or tampering. 
+
 The GeoNames API request failed because the browser rejected the insecure HTTP request, resulting in a TypeError: Failed to fetch. To resolve this, ensure that all API calls to GeoNames or any other external resource use the HTTPS protocol, which aligns with the security standards of the webpage.
 ```
 
