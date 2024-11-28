@@ -1,4 +1,4 @@
-<img width="50%" alt="Scherm­afbeelding 2024-11-28 om 08 38 55" src="https://github.com/user-attachments/assets/50167c42-1f71-45ab-b28c-f2e04c639998">
+<img width="100%" alt="Scherm­afbeelding 2024-11-28 om 08 38 55" src="https://github.com/user-attachments/assets/50167c42-1f71-45ab-b28c-f2e04c639998">
 
 I chose to deploy my application on Vercel because it offers a highly flexible environment that perfectly suits my project’s needs. it also provides easy integration for managing environment variables, making it an excellent choice for developers. Danny told us that Vercel is particularly well-suited for Svelte applications due to its optimized performance.
 
