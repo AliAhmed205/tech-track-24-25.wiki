@@ -40,7 +40,3 @@ Start the development server: Run the following command to start the development
 ```bash
 npm run dev
 ```
-
-You can then open your browser and navigate to http://localhost:5173 (or the port shown) to see your Svelte app in action.
-
-# D3
