@@ -23,6 +23,3 @@
 * [<img width="20" src="https://github.com/user-attachments/assets/e5b4bdde-3bbd-4a95-97e7-9e2ed0e3900d" alt="Vercel Icon"/>
  Vercel](https://github.com/AliAhmed205/tech-track-24-25/wiki/Vercel)
 
-## Week 6 - Evaluation 
-* [Day 1]()
-
