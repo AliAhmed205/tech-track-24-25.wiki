@@ -182,13 +182,27 @@ To fix this, we had to look at the D3 code where the function is called. I had t
           });
 ```
 
-Yet this approach wouldn’t work because resetting sunrise = `null` after calling showSelectedCountry(country) doesn’t clear the sunrise value in time for the condition check in the Svelte template. The `showSelectedCountry` function updates the UI and sets the new country data, but if sunrise still holds a previous value when the template condition if (sunrise && sunset) is evaluated, the condition will return true, causing the country’s data to remain visible. Since the sunrise variable wasn’t cleared before the template rendered, it would prevent the default fallback message from being displayed, and the UI wouldn’t reset as expected.
+Yet this approach wouldn’t work because resetting sunrise = `null` after calling `showSelectedCountry(country)` doesn’t clear the sunrise value in time for the condition check in the Svelte template. The `showSelectedCountry` function updates the UI and sets the new country data, but if sunrise still holds a previous value when the template condition if (sunrise && sunset) is evaluated, the condition will return true, causing the country’s data to remain visible. Since the sunrise variable wasn’t cleared before the template rendered, it would prevent the default fallback message from being displayed, and the UI wouldn’t reset as expected.
 
 
 Resetting sunrise = `null` before calling `showSelectedCountry(country)` ensures that the sunrise data is cleared before any new country is selected. This is important because if sunrise still holds a value from the previous country, the condition if `(sunrise && sunset)` in the code might evaluate as `true`, preventing the default message from being shown. By resetting `sunrise` first, I had to guarantee that the conditional block will properly switch to the fallback message when no valid `sunrise` and `sunset` data is available, allowing the UI to correctly reflect the state after a country is deselected or clicked again.
 
-
-
+```js
+     svgElement
+          .selectAll("path.country") 
+          .data(countries) 
+          .join("path") 
+          .attr("class", "country") 
+          .attr("d", cardPathGenerator) 
+          .attr("fill", "lightgreen") 
+          .attr("stroke", "black") 
+          .on("click", (event, country) => {
+            sunrise = null; // Reset sunrise first
+            showSelectedCountry(country); // Then update country-related data
+            selectedCountry = countryNames[country.id]; 
+            fetchCountryCapital(countryNames[country.id]); 
+          });
+```
 
 
 
