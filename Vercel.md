@@ -4,13 +4,30 @@ I chose to deploy my application on Vercel because it offers a highly flexible e
 
 <img width="352" alt="Scherm­afbeelding 2024-11-28 om 08 38 55" src="https://github.com/user-attachments/assets/50167c42-1f71-45ab-b28c-f2e04c639998">
 
+## <img width="40" src="https://github.com/user-attachments/assets/b675f2ee-760d-4b04-bdca-00a64cab2183" alt="Vercel"/> Installing the adapter for Vercel
+
+When I tried to deploy my app, Vercel gave me the following error: 
+
+```bash
+Error: Unsupported Node.js version: v22.11.0. 
+Please use Node 18 or Node 20 to build your project, 
+or explicitly specify a runtime in your adapter configuration.
+```
+
+
 ## ⚠️ Trouble with the Geonames API
 
 An error occurred on my vercel app because the GeoNames API request was made over an insecure HTTP connection while the page itself was loaded over HTTPS. Modern browsers enforce strict security protocols to prevent Mixed Content, where a secure HTTPS page tries to fetch resources over an insecure HTTP connection. This is blocked to protect users from potential security threats, such as data interception or tampering. 
 
 The GeoNames API request failed because the browser rejected the insecure HTTP request, resulting in a TypeError: Failed to fetch. To resolve this, ensure that all API calls to GeoNames or any other external resource use the HTTPS protocol, which aligns with the security standards of the webpage.
 
-<img width="50%" src="https://github.com/user-attachments/assets/07e6eb73-0267-49ec-af32-273a6afcbbcf" alt="error"/>
+
+```bash
+The error occurs because the GeoNames API request was made over an insecure HTTP connection while the page itself was loaded over HTTPS.
+Modern browsers enforce strict security protocols to prevent Mixed Content, where a secure HTTPS page tries to fetch resources over an insecure HTTP connection. 
+This is blocked to protect users from potential security threats, such as data interception or tampering. 
+The GeoNames API request failed because the browser rejected the insecure HTTP request, resulting in a TypeError: Failed to fetch. To resolve this, ensure that all API calls to GeoNames or any other external resource use the HTTPS protocol, which aligns with the security standards of the webpage.
+```
 
 Danny asked me to look for a way whether it was possible to force an HTTP API to work in my code. However, I was hesitant to proceed, as relying on an unsecured API could pose security risks, potentially exposing users to unwanted visitors. 
 
