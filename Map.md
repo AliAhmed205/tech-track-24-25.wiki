@@ -134,5 +134,13 @@ I added a tooltip to show which country the user is hovering over. I’m plannin
 
 <img width="50%" alt="Scherm­afbeelding 2024-11-27 om 22 54 39" src="https://github.com/user-attachments/assets/6259797b-ce98-4a99-8090-29721980bc8f">
 
+# Mouseover Tooltip Bug Encounter.
+
+After adding more details to the tooltip, I encountered an issue. Clicking on a country caused the tooltip's mouseover sensitivity to conflict with the fetched data, creating a bug where the hours from the first selected country persisted for all others. Laura and I worked together to track down the problem and quickly realized that the multiple event listeners in D3 were causing confusion about which action to prioritize.
+
+Another issue came up with countries that have multiple time zones. For example, the US spans several time zones, which caused the tooltip hover to get stuck on "Loading...". I tried finding a way to display these countries properly, but the more I explored, the more complex it became. In the end, I decided to remove the tooltip altogether.
+
+### If I had more time, I probably could have improved the tooltip and expanded its capabilities—both in terms of functionality and how it’s presented in the UI.
+
 
 
