@@ -32,3 +32,55 @@ Thanks to **Samayo** on GitHub, I was more than able to find the solution. Howev
       });
   }
 ```
+
+## ☀️ Sunset API
+
+With all the country data in place, it was time to integrate the sunset API. This needed to work alongside the capital API, as the Sunset API relied on the same values for the capital's name.
+
+```JS
+  async function fetchSunriseSunset(latitude, longitude) {
+    try {
+      const response = await fetch(
+        `${SUNRISE_SUNSET_API_URL}?lat=${latitude}&lng=${longitude}&timezone=UTC`
+      );
+      const data = await response.json();
+
+      if (data.status === "OK") {
+        await fetchTimeZone(latitude, longitude);
+        const sunriseUTC = parseTimeToUTC(data.results.sunrise);
+        const sunsetUTC = parseTimeToUTC(data.results.sunset);
+
+        try {
+          const localSunrise = new Date(
+            sunriseUTC.toLocaleString("en-US", { timeZone: timezone })
+          );
+          const localSunset = new Date(
+            sunsetUTC.toLocaleString("en-US", { timeZone: timezone })
+          );
+
+          sunrise = localSunrise.toLocaleTimeString("en-US", {
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: true,
+          });
+
+          sunset = localSunset.toLocaleTimeString("en-US", {
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: true,
+          });
+        } catch (error) {
+          console.error("Fout bij omzetten van tijd:", error);
+        }
+      } else {
+        console.error(
+          "Kon zonsopgang/zonsondergang gegevens niet ophalen:",
+          data
+        );
+      }
+    } catch (error) {
+      console.error("Er ging iets mis:", error);
+    }
+  }
+```
+
