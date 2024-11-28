@@ -85,3 +85,12 @@ With all the country data in place, it was time to integrate the sunset API. Thi
 ```
 <img width="40%" alt="Scherm­afbeelding 2024-11-28 om 04 35 27" src="https://github.com/user-attachments/assets/f436f413-b84f-4966-8b81-3eea4a2879dc">
 
+## <img width="2%" src="https://github.com/user-attachments/assets/2f69bc35-43df-466c-89cd-6300783e9b10" alt="Cursor"/> showSelectedCountry() 
+
+
+This function enables interactive selection and visualization of countries on an SVG map. The initMap function initializes the map with an SVG element and a path generator for calculating country boundaries. The showSelectedCountry function handles country selection: if the currently selected country is clicked again, it resets the map's view and restores all countries' opacity. If a new country is clicked, it highlights the selected country, dims others, and zooms into its boundaries by adjusting the SVG viewBox with a smooth transition. This allows for dynamic highlighting and zooming on the map.
+
+<img width="50%" alt="Scherm­afbeelding 2024-11-28 om 04 42 48" src="https://github.com/user-attachments/assets/8a5f4089-681f-483f-b0d6-bb5244c6f0cb">
+
+
+
