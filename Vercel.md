@@ -14,6 +14,22 @@ Please use Node 18 or Node 20 to build your project,
 or explicitly specify a runtime in your adapter configuration.
 ```
 
+Because more students were experiencing this error, Danny decided to share through teams how to solve it. At Svelte's documentation, there's an article about adapters and how to install them. We all required to install the `@sveltejs/adapter-vercel` module, followed by adding the adapter to our svelte.config.js:
+
+```bash
+import adapter from '@sveltejs/adapter-vercel';
+
+const config = {
+	kit: {
+		adapter: adapter({
+			runtime: 'nodejs20.x' // Specificeer de runtime die je wilt gebruiken
+		})    
+	}
+};
+
+export default config;
+```
+
 
 ## ⚠️ Trouble with the Geonames API
 
