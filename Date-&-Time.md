@@ -183,6 +183,45 @@ onMount(() =>{
 
 ```
 
+## <img width="19" src="https://github.com/user-attachments/assets/40580d89-641f-4b61-b72b-d26e07440ea4" alt="Svelte-icon"/> The DateTime component 
+
+This section of code defines a Svelte component that allows users to select a `date` and `time` and `reset` them to the current moment. The `selectedDate` and `selectedTime` variables store the chosen date and time, while event handlers (`onDateChange`, `onTimeChange`, and `onResetTime`) manage updates when the user changes the date, time, or clicks the reset button. The user interface consists of input fields for selecting the date and time, bound to these variables, and a reset button to revert to the current date and time. This component can be integrated into a parent component like map.svelte to provide interactive date-time controls.
+
+
+```js
+<script>
+  export let selectedDate;
+  export let selectedTime;
+  export let onDateChange;
+  export let onTimeChange;
+  export let onResetTime;
+</script>
+
+<div class="date-time-input">
+  <h1 class="title"><i class="fa-solid fa-sun"></i> Rythm of The Sun</h1>
+  <div class="input-container">
+  <label for="date">Select a date:</label>
+  <input
+    type="date"
+    id="date"
+    bind:value={selectedDate}
+    on:change={onDateChange}
+  />
+
+  <label for="time">Select a time:</label>
+  <input
+    type="time"
+    id="time"
+    bind:value={selectedTime}
+    on:change={onTimeChange}
+  />
+
+  <button on:click={onResetTime}><i class="fa-solid fa-rotate-right"></i>Reset to today</button>
+</div>
+</div>
+```
+<img width="485" alt="Scherm­afbeelding 2024-11-28 om 07 07 09" src="https://github.com/user-attachments/assets/d472934c-a148-4410-abd9-5eb5bd58a8c5">
+
 
 
 
