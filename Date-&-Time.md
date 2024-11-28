@@ -81,6 +81,8 @@ This code manages the updating of time by using two functions: `startTimeUpdater
 
 The `stopTimeUpdater` function stops the interval by calling `clearInterval` with the interval ID and setting the intervalId variable to `null` to indicate that no interval is currently running. Together, these functions allow for the continuous updating of the time at regular intervals, such as for real-time animation or dynamic changes based on the current time, and also provide a way to stop those updates when needed.
 
+<hr>
+
 This function is triggered when a new date is selected by the user. It takes the selected date from the event, converts it into a Date object, and then extracts the date portion (in ISO format) to update the selectedDate variable. The `stopTimeUpdater()` function is called to stop any ongoing time updates, and then `updateSunAndNight()` is called to update the visual elements according to the newly selected date.
 
 ```js
@@ -92,16 +94,49 @@ This function is triggered when a new date is selected by the user. It takes the
   }
 ```
 
-This function updates the `selectedTim`e based on the user's input (through an event, such as selecting a time from a time picker). After updating the `selectedTime`, it stops the time updater and calls `updateSunAndNight()` to reflect the new time on the map and update related visual data.
-
+This function updates the `selectedTime` based on the user's input (through an event, such as selecting a time from a time picker). After updating the `selectedTime`, it stops the time updater and calls `updateSunAndNight()` to reflect the new time on the map and update related visual data.
 
 ```js
-
+  function updateSelectedTime(event) {
+    selectedTime = event.target.value;
+    stopTimeUpdater();
+    updateSunAndNight();
+  }
 ```
 
 
 This function advances or rewinds the time by the specified number of hours. It determines whether the time should be moved forward or backward by checking the sign of the hours argument. The function uses the `combineDateTime` function to combine the `selectedDate` and `selectedTime` into a `full Date object`. It then iterates over the number of steps required (each step representing 1 hour), updating the `selectedDate` and `selectedTime` as it moves through time. The `updateSunAndNight` function is called after each step to adjust the visual elements, and the process continues with a delay using `setTimeout`.
 
+
+```js
+  function advanceTimeByHours(hours) {
+    const step = hours > 0 ? 1 : -1;
+    const steps = Math.abs(hours);
+
+    let currentDateTime = combineDateTime(selectedDate, selectedTime);
+
+    function updateTimeStep(stepCount) {
+      if (stepCount > steps) return;
+
+      currentDateTime = new Date(
+        currentDateTime.getTime() + step * 60 * 60 * 1000
+      );
+      selectedDate = currentDateTime.toISOString().slice(0, 10);
+      selectedTime = currentDateTime.toTimeString().slice(0, 5);
+
+      updateSunAndNight();
+
+      setTimeout(() => updateTimeStep(stepCount + 1), 100);
+    }
+
+    stopTimeUpdater();
+    updateTimeStep(1);
+  }
+
+```
+
+
+This function resets the date and time back to the current moment. It updates `selectedDate` and `selectedTime` to the current date and time, then calls `updateSunAndNight()` to refresh the map or visualization. It stops any ongoing time updates by calling `stopTimeUpdater()`, and restarts the time updater with `startTimeUpdater(updateToCurrentTime)` to keep the clock running at the current time.
 
 
 ```js
@@ -110,6 +145,17 @@ function resetToCurrentTime() {
     selectedDate = now.toISOString().slice(0, 10);
     selectedTime = now.toTimeString().slice(0, 5);
 }
+
+// Calling the function onMount 
+
+onMount(() =>{
+
+ startTimeUpdater(updateToCurrentTime);
+
+ // Rest of the code...
+
+})
+
 ```
 
 
