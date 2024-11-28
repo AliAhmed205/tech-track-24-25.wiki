@@ -1,4 +1,4 @@
-# <img width="10" src="https://github.com/user-attachments/assets/40580d89-641f-4b61-b72b-d26e07440ea4" alt="Svelte-icon"/> Map - Part 2
+# <img width="1.8%" src="https://github.com/user-attachments/assets/40580d89-641f-4b61-b72b-d26e07440ea4" alt="Svelte-icon"/> Map - Part 2
 
 ## 📍 Adding the capital
 
