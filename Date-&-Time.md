@@ -11,6 +11,31 @@ console.log(today.toString());  // Outputs something readable like: Thu Nov 27 2
 I plan to use new Date to split the information into time and date, allowing users to manipulate it. By adjusting the time, the projection of the sun (or the rhythm of its movement) will change dynamically. This gives users control to visualize how the sun moves over the course of 24 hours, providing an interactive way to observe its behavior throughout the day.
 
 
+The `updateSunAndNight` function updates the map visualization to reflect the current sun and night zones. It first calculates the sun’s position using the selected date and time, then creates the night zone circle by calling `createNightCircle()`. It checks if a .night-zone path element already exists in the SVG. If not, it appends a new path and sets its properties to represent the night zone. If the path already exists, it updates the path with new data, ensuring the night zone is accurately visualized on the map.
+
+```js
+  function updateSunAndNight() {
+    const sunPosition = calculateSunPosition(
+      combineDateTime(selectedDate, selectedTime)
+    );
+    const nightZone = createNightCircle(sunPosition);
+
+    const nightZonePath = svgElement.selectAll(".night-zone");
+
+    if (nightZonePath.empty()) {
+      svgElement
+        .append("path")
+        .datum(nightZone)
+        .attr("class", "night-zone")
+        .attr("d", cardPathGenerator)
+        .style("stroke", "rgba(0, 0, 48, 0.9)")
+        .attr("fill", "rgba(0, 0, 48, 0.9)");
+    } else {
+      nightZonePath.datum(nightZone).attr("d", cardPathGenerator);
+    }
+  }
+```
+
 This function updates the `selectedDate` and `selectedTime` variables to the current date and time. It uses the provided now parameter (a Date object) and updates the selectedDate to the ISO format date `(YYYY-MM-DD)` and selectedTime to the time portion in the format `HH:MM`. After updating the date and time, it calls the updateSunAndNight function to adjust the map and visualizations accordingly.
 
 ```js
@@ -53,7 +78,7 @@ This function combines a date (in YYYY-MM-DD format) and time (in HH:MM format) 
   }
 ```
 
-## 🕙 Updating the time and the night-zone. 
+## 🕙 Updating the time and the night-zone
 
 To advance forward and/or back time, I had to write a new function in order to achieve this:
 
@@ -159,30 +184,6 @@ onMount(() =>{
 ```
 
 
-
-
-```js
-  function updateSunAndNight() {
-    const sunPosition = calculateSunPosition(
-      combineDateTime(selectedDate, selectedTime)
-    );
-    const nightZone = createNightCircle(sunPosition);
-
-    const nightZonePath = svgElement.selectAll(".night-zone");
-
-    if (nightZonePath.empty()) {
-      svgElement
-        .append("path")
-        .datum(nightZone)
-        .attr("class", "night-zone")
-        .attr("d", cardPathGenerator)
-        .style("stroke", "rgba(0, 0, 48, 0.9)")
-        .attr("fill", "rgba(0, 0, 48, 0.9)");
-    } else {
-      nightZonePath.datum(nightZone).attr("d", cardPathGenerator);
-    }
-  }
-```
 
 
 
