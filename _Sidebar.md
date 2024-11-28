@@ -18,10 +18,10 @@
 * [<img width="10" src="https://github.com/user-attachments/assets/40580d89-641f-4b61-b72b-d26e07440ea4" alt="Svelte-icon"/> <img width="10" src="https://github.com/user-attachments/assets/0d6448f0-3136-4b0e-8a96-96e5c5ff12a3" alt="D3"/> Map Component - Part 2](https://github.com/AliAhmed205/tech-track-24-25/wiki/Map-compenent-%E2%80%90-part-2) 
 * [ <img width="10" src="https://github.com/user-attachments/assets/0d6448f0-3136-4b0e-8a96-96e5c5ff12a3" alt="D3"/> Solar Terminator](https://github.com/AliAhmed205/tech-track-24-25/wiki/Solar-Terminator)
 * [<img width="10" src="https://github.com/user-attachments/assets/40580d89-641f-4b61-b72b-d26e07440ea4" alt="Svelte-icon"/> Date & Time](https://github.com/AliAhmed205/tech-track-24-25/wiki/Date-&-Time)
-* [Spatial data]()
 
 ## Week 5 - Deployment
-* [Day 1]()
+* [<img width="1.5%" src="https://github.com/user-attachments/assets/e5b4bdde-3bbd-4a95-97e7-9e2ed0e3900d" alt="Vercel Icon"/>
+ Vercel]()
 
 ## Week 6 - Evaluation 
 * [Day 1]()
