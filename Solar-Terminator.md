@@ -57,9 +57,6 @@ The `antipode` function calculates the antipodal (opposite) point on Earth’s s
 
  This function generates a circular region on Earth that represents the night zone, based on the sun's position. It first calculates the antipodal point (opposite of the sun’s position) using the antipode function. Using D3's geoCircle function, it creates a circle with a fixed radius of 90, centered on the antipodal coordinates. This circle represents the area that is in darkness (nighttime) when the sun is illuminating the opposite side of the Earth.
 
-
-The `updateSunAndNight` function updates the map visualization to reflect the current sun and night zones. It first calculates the sun’s position using the selected date and time, then creates the night zone circle by calling `createNightCircle()`. It checks if a `.night-zone` path element already exists in the SVG. If not, it appends a new path and sets its properties to represent the night zone. If the path already exists, it updates the path with new data, ensuring the night zone is accurately visualized on the map.
-
 <img width="60%" src="https://github.com/user-attachments/assets/f1852052-91a1-47ea-87fd-a118171516b4" alt="Sunset Visualizer"/>
 
 
